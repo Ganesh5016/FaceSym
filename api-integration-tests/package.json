@@ -1,0 +1,22 @@
+{
+  "name": "api-integration-tests",
+  "version": "1.0.0",
+  "description": "API Integration & Functional Unit Test Suite for FaceSym AI REST API",
+  "main": "tests/api.test.js",
+  "scripts": {
+    "test": "node tests/api.test.js",
+    "generate-report": "python generate_api_excel_report.py"
+  },
+  "keywords": [
+    "api-testing",
+    "integration-tests",
+    "supertest",
+    "express",
+    "facesym-ai"
+  ],
+  "author": "Backend QA Engineering Team",
+  "license": "ISC",
+  "dependencies": {
+    "supertest": "^6.3.4"
+  }
+}

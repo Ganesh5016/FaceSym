@@ -1,0 +1,19 @@
+{
+  "targetUrl": "http://localhost:3000/api/scans",
+  "virtualUsers": 100,
+  "durationSec": "60.02",
+  "totalRequests": 182273,
+  "successfulRequests": 0,
+  "failedRequests": 182273,
+  "rps": "3037.0",
+  "throughputMB": "0.00",
+  "latency": {
+    "min": 0,
+    "max": 0,
+    "avg": 0,
+    "p50": 0,
+    "p90": 0,
+    "p99": 0
+  },
+  "statusCodes": {}
+}

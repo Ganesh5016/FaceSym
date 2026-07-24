@@ -1,0 +1,65 @@
+name: FaceSym AI DevSecOps & QA Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    name: Build, Audit & Test Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Application Dependencies
+        run: |
+          cd web
+          npm ci || npm install
+
+      - name: Run NPM Security Audit
+        run: |
+          cd web
+          npm audit --audit-level=high || true
+
+      - name: Start Application Web Server
+        run: |
+          cd web
+          npm start &
+          npx wait-on http://localhost:3000
+
+      - name: Run Baseline Load Test Suite
+        run: |
+          cd load-tests
+          npm install
+          node baseline-load-test.js
+
+      - name: Run Selenium E2E Test Suite
+        run: |
+          cd selenium-tests
+          npm install
+          node tests/login-tests.js
+
+      - name: Run Appium Mobile E2E Test Suite
+        run: |
+          cd appium-tests
+          npm install
+          node tests/appium-e2e-tests.js
+
+      - name: Upload Test Reports Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-and-load-test-reports
+          path: |
+            selenium-tests/*.xlsx
+            appium-tests/*.xlsx
+            load-tests/*.xlsx

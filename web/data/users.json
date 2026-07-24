@@ -1,0 +1,23 @@
+[
+  {
+    "id": "usr_demo_1",
+    "name": "Alex Mercer",
+    "email": "demo@facesym.ai",
+    "password": "password123",
+    "createdAt": 1784904489043
+  },
+  {
+    "id": "usr_1784904590454",
+    "name": "Ganesh",
+    "email": "ganeshkumar.02606@gmail.com",
+    "password": "kondabot",
+    "createdAt": 1784904590454
+  },
+  {
+    "id": "usr_1784904719921",
+    "name": "minnu",
+    "email": "minnu@gmail.com",
+    "password": "12345678",
+    "createdAt": 1784904719921
+  }
+]

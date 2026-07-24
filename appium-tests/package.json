@@ -1,0 +1,24 @@
+{
+  "name": "appium-e2e-tests",
+  "version": "1.0.0",
+  "description": "Appium Mobile E2E Test Suite for FaceSym AI Mobile Application",
+  "main": "tests/appium-e2e-tests.js",
+  "scripts": {
+    "test": "node tests/appium-e2e-tests.js",
+    "generate-report": "python generate_appium_excel_report.py"
+  },
+  "keywords": [
+    "appium",
+    "webdriverio",
+    "mobile-testing",
+    "e2e-testing",
+    "android",
+    "ios",
+    "facesym-ai"
+  ],
+  "author": "Mobile QA Automation Team",
+  "license": "ISC",
+  "dependencies": {
+    "webdriverio": "^8.35.0"
+  }
+}

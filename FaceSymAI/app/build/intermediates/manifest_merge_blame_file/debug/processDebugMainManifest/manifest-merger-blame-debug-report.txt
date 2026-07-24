@@ -1,0 +1,272 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.facesym.ai"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="35" />
+10
+11    <uses-permission android:name="android.permission.CAMERA" />
+11-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:5:5-65
+11-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:5:22-62
+12    <uses-permission
+12-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:6:5-7:38
+13        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+13-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:6:22-78
+14        android:maxSdkVersion="28" />
+14-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:7:9-35
+15    <uses-permission
+15-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:8:5-9:38
+16        android:name="android.permission.READ_EXTERNAL_STORAGE"
+16-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:8:22-77
+17        android:maxSdkVersion="32" />
+17-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:9:9-35
+18    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+18-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:10:5-76
+18-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:10:22-73
+19    <uses-permission android:name="android.permission.INTERNET" />
+19-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:11:5-67
+19-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:11:22-64
+20    <uses-permission android:name="android.permission.VIBRATE" />
+20-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:12:5-66
+20-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:12:22-63
+21
+22    <uses-feature
+22-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:14:5-84
+23        android:name="android.hardware.camera"
+23-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:14:19-57
+24        android:required="true" />
+24-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:14:58-81
+25    <uses-feature
+25-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:15:5-90
+26        android:name="android.hardware.camera.front"
+26-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:15:19-63
+27        android:required="true" />
+27-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:15:64-87
+28    <uses-feature
+28-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:16:5-95
+29        android:name="android.hardware.camera.autofocus"
+29-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:16:19-67
+30        android:required="false" />
+30-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:16:68-92
+31
+32    <permission
+32-->[androidx.core:core:1.13.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\442a1796d515f205f77000ae22c38945\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+33        android:name="com.facesym.ai.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+33-->[androidx.core:core:1.13.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\442a1796d515f205f77000ae22c38945\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+34        android:protectionLevel="signature" />
+34-->[androidx.core:core:1.13.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\442a1796d515f205f77000ae22c38945\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+35
+36    <uses-permission android:name="com.facesym.ai.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- Although the *SdkVersion is captured in gradle build files, this is required for non gradle builds -->
+36-->[androidx.core:core:1.13.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\442a1796d515f205f77000ae22c38945\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+36-->[androidx.core:core:1.13.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\442a1796d515f205f77000ae22c38945\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+37    <!-- <uses-sdk android:minSdkVersion="14"/> -->
+38    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+38-->[com.google.android.datatransport:transport-backend-cct:3.1.0] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\bcfb1714ae83182bcd7de1155d16bec4\transformed\transport-backend-cct-3.1.0\AndroidManifest.xml:25:5-79
+38-->[com.google.android.datatransport:transport-backend-cct:3.1.0] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\bcfb1714ae83182bcd7de1155d16bec4\transformed\transport-backend-cct-3.1.0\AndroidManifest.xml:25:22-76
+39
+40    <application
+40-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:18:5-52:19
+41        android:name="com.facesym.ai.FaceSymApp"
+41-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:19:9-35
+42        android:allowBackup="true"
+42-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:20:9-35
+43        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+43-->[androidx.core:core:1.13.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\442a1796d515f205f77000ae22c38945\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+44        android:dataExtractionRules="@xml/data_extraction_rules"
+44-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:21:9-65
+45        android:debuggable="true"
+46        android:extractNativeLibs="false"
+47        android:fullBackupContent="@xml/backup_rules"
+47-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:22:9-54
+48        android:hardwareAccelerated="true"
+48-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:28:9-43
+49        android:icon="@mipmap/ic_launcher"
+49-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:23:9-43
+50        android:label="@string/app_name"
+50-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:24:9-41
+51        android:roundIcon="@mipmap/ic_launcher_round"
+51-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:25:9-54
+52        android:supportsRtl="true"
+52-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:26:9-35
+53        android:theme="@style/Theme.FaceSymAI" >
+53-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:27:9-47
+54        <activity
+54-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:30:9-40:20
+55            android:name="com.facesym.ai.MainActivity"
+55-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:31:13-41
+56            android:exported="true"
+56-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:32:13-36
+57            android:screenOrientation="portrait"
+57-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:33:13-49
+58            android:theme="@style/Theme.FaceSymAI.SplashScreen"
+58-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:35:13-64
+59            android:windowSoftInputMode="adjustResize" >
+59-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:34:13-55
+60            <intent-filter>
+60-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:36:13-39:29
+61                <action android:name="android.intent.action.MAIN" />
+61-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:37:17-69
+61-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:37:25-66
+62
+63                <category android:name="android.intent.category.LAUNCHER" />
+63-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:38:17-77
+63-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:38:27-74
+64            </intent-filter>
+65        </activity>
+66
+67        <provider
+68            android:name="androidx.core.content.FileProvider"
+68-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:43:13-62
+69            android:authorities="com.facesym.ai.fileprovider"
+69-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:44:13-64
+70            android:exported="false"
+70-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:45:13-37
+71            android:grantUriPermissions="true" >
+71-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:46:13-47
+72            <meta-data
+72-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:47:13-49:63
+73                android:name="android.support.FILE_PROVIDER_PATHS"
+73-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:48:17-67
+74                android:resource="@xml/file_provider_paths" />
+74-->C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\src\main\AndroidManifest.xml:49:17-60
+75        </provider>
+76
+77        <service
+77-->[androidx.camera:camera-camera2:1.3.4] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8e9a8f5ad71a8976b3020639ee9606a3\transformed\camera-camera2-1.3.4\AndroidManifest.xml:24:9-33:19
+78            android:name="androidx.camera.core.impl.MetadataHolderService"
+78-->[androidx.camera:camera-camera2:1.3.4] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8e9a8f5ad71a8976b3020639ee9606a3\transformed\camera-camera2-1.3.4\AndroidManifest.xml:25:13-75
+79            android:enabled="false"
+79-->[androidx.camera:camera-camera2:1.3.4] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8e9a8f5ad71a8976b3020639ee9606a3\transformed\camera-camera2-1.3.4\AndroidManifest.xml:26:13-36
+80            android:exported="false" >
+80-->[androidx.camera:camera-camera2:1.3.4] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8e9a8f5ad71a8976b3020639ee9606a3\transformed\camera-camera2-1.3.4\AndroidManifest.xml:27:13-37
+81            <meta-data
+81-->[androidx.camera:camera-camera2:1.3.4] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8e9a8f5ad71a8976b3020639ee9606a3\transformed\camera-camera2-1.3.4\AndroidManifest.xml:30:13-32:89
+82                android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER"
+82-->[androidx.camera:camera-camera2:1.3.4] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8e9a8f5ad71a8976b3020639ee9606a3\transformed\camera-camera2-1.3.4\AndroidManifest.xml:31:17-103
+83                android:value="androidx.camera.camera2.Camera2Config$DefaultProvider" />
+83-->[androidx.camera:camera-camera2:1.3.4] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8e9a8f5ad71a8976b3020639ee9606a3\transformed\camera-camera2-1.3.4\AndroidManifest.xml:32:17-86
+84        </service>
+85
+86        <activity
+86-->[androidx.compose.ui:ui-tooling-android:1.6.8] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\23415a9455e529a9cb9b8d972d090808\transformed\ui-tooling-release\AndroidManifest.xml:23:9-25:39
+87            android:name="androidx.compose.ui.tooling.PreviewActivity"
+87-->[androidx.compose.ui:ui-tooling-android:1.6.8] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\23415a9455e529a9cb9b8d972d090808\transformed\ui-tooling-release\AndroidManifest.xml:24:13-71
+88            android:exported="true" />
+88-->[androidx.compose.ui:ui-tooling-android:1.6.8] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\23415a9455e529a9cb9b8d972d090808\transformed\ui-tooling-release\AndroidManifest.xml:25:13-36
+89        <activity
+89-->[androidx.compose.ui:ui-test-manifest:1.6.8] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\c385127a4dd116c1cf00f52b9510d611\transformed\ui-test-manifest-1.6.8\AndroidManifest.xml:23:9-25:39
+90            android:name="androidx.activity.ComponentActivity"
+90-->[androidx.compose.ui:ui-test-manifest:1.6.8] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\c385127a4dd116c1cf00f52b9510d611\transformed\ui-test-manifest-1.6.8\AndroidManifest.xml:24:13-63
+91            android:exported="true" />
+91-->[androidx.compose.ui:ui-test-manifest:1.6.8] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\c385127a4dd116c1cf00f52b9510d611\transformed\ui-test-manifest-1.6.8\AndroidManifest.xml:25:13-36
+92
+93        <provider
+93-->[androidx.lifecycle:lifecycle-process:2.8.3] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\33c72373b9e2faecd8d18c2ee62d696f\transformed\lifecycle-process-2.8.3\AndroidManifest.xml:24:9-32:20
+94            android:name="androidx.startup.InitializationProvider"
+94-->[androidx.lifecycle:lifecycle-process:2.8.3] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\33c72373b9e2faecd8d18c2ee62d696f\transformed\lifecycle-process-2.8.3\AndroidManifest.xml:25:13-67
+95            android:authorities="com.facesym.ai.androidx-startup"
+95-->[androidx.lifecycle:lifecycle-process:2.8.3] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\33c72373b9e2faecd8d18c2ee62d696f\transformed\lifecycle-process-2.8.3\AndroidManifest.xml:26:13-68
+96            android:exported="false" >
+96-->[androidx.lifecycle:lifecycle-process:2.8.3] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\33c72373b9e2faecd8d18c2ee62d696f\transformed\lifecycle-process-2.8.3\AndroidManifest.xml:27:13-37
+97            <meta-data
+97-->[androidx.lifecycle:lifecycle-process:2.8.3] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\33c72373b9e2faecd8d18c2ee62d696f\transformed\lifecycle-process-2.8.3\AndroidManifest.xml:29:13-31:52
+98                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+98-->[androidx.lifecycle:lifecycle-process:2.8.3] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\33c72373b9e2faecd8d18c2ee62d696f\transformed\lifecycle-process-2.8.3\AndroidManifest.xml:30:17-78
+99                android:value="androidx.startup" />
+99-->[androidx.lifecycle:lifecycle-process:2.8.3] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\33c72373b9e2faecd8d18c2ee62d696f\transformed\lifecycle-process-2.8.3\AndroidManifest.xml:31:17-49
+100            <meta-data
+100-->[androidx.emoji2:emoji2:1.3.0] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\2b805078375805adc534f311f87b828e\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+101                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+101-->[androidx.emoji2:emoji2:1.3.0] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\2b805078375805adc534f311f87b828e\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+102                android:value="androidx.startup" />
+102-->[androidx.emoji2:emoji2:1.3.0] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\2b805078375805adc534f311f87b828e\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+103            <meta-data
+103-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+104                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+104-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+105                android:value="androidx.startup" />
+105-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+106        </provider>
+107
+108        <service
+108-->[androidx.room:room-runtime:2.6.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\48fef9203fe9155e44e729b3b20db1c6\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
+109            android:name="androidx.room.MultiInstanceInvalidationService"
+109-->[androidx.room:room-runtime:2.6.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\48fef9203fe9155e44e729b3b20db1c6\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
+110            android:directBootAware="true"
+110-->[androidx.room:room-runtime:2.6.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\48fef9203fe9155e44e729b3b20db1c6\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
+111            android:exported="false" />
+111-->[androidx.room:room-runtime:2.6.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\48fef9203fe9155e44e729b3b20db1c6\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
+112
+113        <receiver
+113-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+114            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+114-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+115            android:directBootAware="false"
+115-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+116            android:enabled="true"
+116-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+117            android:exported="true"
+117-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+118            android:permission="android.permission.DUMP" >
+118-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+119            <intent-filter>
+119-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+120                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+120-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+120-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+121            </intent-filter>
+122            <intent-filter>
+122-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+123                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+123-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+123-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+124            </intent-filter>
+125            <intent-filter>
+125-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+126                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+126-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+126-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+127            </intent-filter>
+128            <intent-filter>
+128-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+129                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+129-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+129-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8ae531ac9bc580f33dadd71a2c68eea0\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+130            </intent-filter>
+131        </receiver>
+132
+133        <service
+133-->[com.google.android.datatransport:transport-backend-cct:3.1.0] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\bcfb1714ae83182bcd7de1155d16bec4\transformed\transport-backend-cct-3.1.0\AndroidManifest.xml:29:9-35:19
+134            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+134-->[com.google.android.datatransport:transport-backend-cct:3.1.0] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\bcfb1714ae83182bcd7de1155d16bec4\transformed\transport-backend-cct-3.1.0\AndroidManifest.xml:30:13-103
+135            android:exported="false" >
+135-->[com.google.android.datatransport:transport-backend-cct:3.1.0] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\bcfb1714ae83182bcd7de1155d16bec4\transformed\transport-backend-cct-3.1.0\AndroidManifest.xml:31:13-37
+136            <meta-data
+136-->[com.google.android.datatransport:transport-backend-cct:3.1.0] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\bcfb1714ae83182bcd7de1155d16bec4\transformed\transport-backend-cct-3.1.0\AndroidManifest.xml:32:13-34:39
+137                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+137-->[com.google.android.datatransport:transport-backend-cct:3.1.0] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\bcfb1714ae83182bcd7de1155d16bec4\transformed\transport-backend-cct-3.1.0\AndroidManifest.xml:33:17-94
+138                android:value="cct" />
+138-->[com.google.android.datatransport:transport-backend-cct:3.1.0] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\bcfb1714ae83182bcd7de1155d16bec4\transformed\transport-backend-cct-3.1.0\AndroidManifest.xml:34:17-36
+139        </service>
+140        <service
+140-->[com.google.android.datatransport:transport-runtime:3.1.0] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8434cae370c4fbc71bd7523ef39b0846\transformed\transport-runtime-3.1.0\AndroidManifest.xml:26:9-30:19
+141            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+141-->[com.google.android.datatransport:transport-runtime:3.1.0] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8434cae370c4fbc71bd7523ef39b0846\transformed\transport-runtime-3.1.0\AndroidManifest.xml:27:13-117
+142            android:exported="false"
+142-->[com.google.android.datatransport:transport-runtime:3.1.0] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8434cae370c4fbc71bd7523ef39b0846\transformed\transport-runtime-3.1.0\AndroidManifest.xml:28:13-37
+143            android:permission="android.permission.BIND_JOB_SERVICE" >
+143-->[com.google.android.datatransport:transport-runtime:3.1.0] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8434cae370c4fbc71bd7523ef39b0846\transformed\transport-runtime-3.1.0\AndroidManifest.xml:29:13-69
+144        </service>
+145
+146        <receiver
+146-->[com.google.android.datatransport:transport-runtime:3.1.0] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8434cae370c4fbc71bd7523ef39b0846\transformed\transport-runtime-3.1.0\AndroidManifest.xml:32:9-34:40
+147            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+147-->[com.google.android.datatransport:transport-runtime:3.1.0] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8434cae370c4fbc71bd7523ef39b0846\transformed\transport-runtime-3.1.0\AndroidManifest.xml:33:13-132
+148            android:exported="false" />
+148-->[com.google.android.datatransport:transport-runtime:3.1.0] C:\Users\ganes_pof59a1\.gradle\caches\transforms-4\8434cae370c4fbc71bd7523ef39b0846\transformed\transport-runtime-3.1.0\AndroidManifest.xml:34:13-37
+149    </application>
+150
+151</manifest>

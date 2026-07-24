@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1784905219935,
+    "userId": "usr_1784904719921",
+    "timestamp": 1784905219935,
+    "dateFormatted": "Jul 24, 2026",
+    "timeFormatted": "08:30 PM",
+    "asymmetryScore": 8.1,
+    "severity": "Low",
+    "eyeAlignmentDiff": 4.9,
+    "noseDeviation": 17,
+    "lipAsymmetry": 3.9,
+    "jawTilt": 9.1,
+    "notes": "",
+    "aiInsights": [
+      "Eye Region: Excellent interpupillary alignment & symmetric ocular opening.",
+      "Nose Midline: Dorsum and tip are aligned along the vertical midline.",
+      "Lip Region: Oral commissures display balanced horizontal symmetry.",
+      "Jaw Contour: Mandible and chin contour display highly balanced lateral symmetry."
+    ]
+  },
+  {
+    "id": 1784905007030,
+    "userId": "usr_1784904719921",
+    "timestamp": 1784905007030,
+    "dateFormatted": "Jul 24, 2026",
+    "timeFormatted": "08:26 PM",
+    "asymmetryScore": 2,
+    "severity": "Low",
+    "eyeAlignmentDiff": 0,
+    "noseDeviation": 1.9,
+    "lipAsymmetry": 1.8,
+    "jawTilt": 2.8,
+    "notes": "",
+    "aiInsights": [
+      "Eye level and eyelid aperture demonstrate high symmetry.",
+      "Nose bridge is accurately aligned along the facial midline.",
+      "Oral commissures and lips are symmetrically proportioned.",
+      "Mandibular jawline exhibits balanced lateral symmetry."
+    ]
+  },
+  {
+    "id": 1784904827989,
+    "userId": "usr_1784904719921",
+    "timestamp": 1784904827989,
+    "dateFormatted": "Jul 24, 2026",
+    "timeFormatted": "08:23 PM",
+    "asymmetryScore": 11.7,
+    "severity": "Low",
+    "eyeAlignmentDiff": 13.4,
+    "noseDeviation": 4.5,
+    "lipAsymmetry": 10.4,
+    "jawTilt": 16.6,
+    "notes": "",
+    "aiInsights": [
+      "Eyes display excellent horizontal symmetry.",
+      "Nose bridge is cleanly centered along vertical axis.",
+      "Lip corners are evenly balanced.",
+      "Jawline and mandible exhibit consistent symmetry."
+    ]
+  },
+  {
+    "id": 1721832000000,
+    "timestamp": 1721832000000,
+    "dateFormatted": "Jul 24, 2026",
+    "timeFormatted": "10:15 AM",
+    "asymmetryScore": 18.5,
+    "severity": "Low",
+    "eyeAlignmentDiff": 12,
+    "noseDeviation": 8.5,
+    "lipAsymmetry": 15,
+    "jawTilt": 10.2,
+    "notes": "Initial baseline scan - High facial symmetry.",
+    "aiInsights": [
+      "Eyes show strong horizontal alignment with minimal 12% drift.",
+      "Nose midline deviation is within normal healthy threshold.",
+      "Overall balance is excellent across all major facial regions."
+    ]
+  },
+  {
+    "id": 1721745600000,
+    "timestamp": 1721745600000,
+    "dateFormatted": "Jul 23, 2026",
+    "timeFormatted": "03:40 PM",
+    "asymmetryScore": 38.2,
+    "severity": "Moderate",
+    "eyeAlignmentDiff": 32.1,
+    "noseDeviation": 24.5,
+    "lipAsymmetry": 41,
+    "jawTilt": 28.6,
+    "notes": "Slight lip elevation observed on left corner.",
+    "aiInsights": [
+      "Left eye center is ~3.2° lower alignment than right eye.",
+      "Lip asymmetry detected — 41% elevation difference on left mouth corner.",
+      "Jaw tilt angle of 28.6° recorded. Natural structural variance."
+    ]
+  }
+]

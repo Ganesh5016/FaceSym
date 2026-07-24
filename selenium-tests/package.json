@@ -1,0 +1,22 @@
+{
+  "name": "selenium-e2e-tests",
+  "version": "1.0.0",
+  "description": "Selenium WebDriver E2E Test Suite for FaceSym AI Web Frontend",
+  "main": "tests/login-tests.js",
+  "scripts": {
+    "test": "node tests/login-tests.js",
+    "generate-report": "python generate_excel_report.py"
+  },
+  "keywords": [
+    "selenium",
+    "webdriver",
+    "e2e-testing",
+    "login-tests",
+    "facesym-ai"
+  ],
+  "author": "Quality Assurance Team",
+  "license": "ISC",
+  "dependencies": {
+    "selenium-webdriver": "^4.20.0"
+  }
+}

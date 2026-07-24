@@ -1,0 +1,29 @@
+R_DEF: Internal format may change without notice
+local
+color deep_space
+color glass_border
+color glass_panel
+color neon_blue
+color neon_cyan
+color neon_pink
+color neon_purple
+color severity_high
+color severity_low
+color severity_med
+color space_navy
+color text_muted
+color text_primary
+color text_secondary
+mipmap ic_launcher
+mipmap ic_launcher_round
+string app_description
+string app_name
+string disclaimer
+string permission_camera
+string processing
+string scan_complete
+style Theme.FaceSymAI
+style Theme.FaceSymAI.SplashScreen
+xml backup_rules
+xml data_extraction_rules
+xml file_provider_paths

@@ -1,0 +1,4 @@
+com.facesym.ai.test.app-androidTest-0 C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\build\generated\res\resValues\androidTest\debug
+com.facesym.ai.test.app-mergeDebugAndroidTestResources-1 C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\merged.dir
+com.facesym.ai.test.app-mergeDebugAndroidTestResources-2 C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\stripped.dir
+com.facesym.ai.test.app-debugAndroidTest-3 C:\Users\ganes_pof59a1\Documents\minnnuuuu\FaceSymAI\app\build\intermediates\merged_res\debugAndroidTest\mergeDebugAndroidTestResources

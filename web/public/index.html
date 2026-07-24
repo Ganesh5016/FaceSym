@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceSym AI - Facial Asymmetry Detection System</title>
+    <meta name="description" content="On-device AI-powered facial asymmetry analysis with real-time landmark tracking and futuristic visualization.">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- MediaPipe FaceMesh CDN Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Background Canvas & Glow Effects -->
+    <canvas id="particle-canvas"></canvas>
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <!-- Navigation Header -->
+    <nav class="navbar" id="app-navbar" style="display: none;">
+        <div class="brand" onclick="app.navigateTo('dashboard')">
+            <div class="brand-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+            </div>
+            <div class="brand-title">FaceSym AI</div>
+        </div>
+
+        <div class="nav-links">
+            <button class="nav-btn active" data-screen="dashboard" onclick="app.navigateTo('dashboard')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8v-10h-8v10zm0-18v6h8V3h-8z"/></svg>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-btn" data-screen="scanner" onclick="app.navigateTo('scanner')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 10.5l4.6-4.6 4.6 4.6 1.4-1.4L14 3.5 8 9.5l1.4 1.4zM3.5 14l6 6 1.4-1.4L6.3 14l4.6-4.6L9.5 8l-6 6zm11 0l4.6 4.6-1.4 1.4-4.6-4.6-4.6 4.6-1.4-1.4 6-6 6 6z"/></svg>
+                <span>Live Scan</span>
+            </button>
+            <button class="nav-btn" data-screen="heatmap" onclick="app.navigateTo('heatmap')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                <span>Heatmap</span>
+            </button>
+            <button class="nav-btn" data-screen="mesh" onclick="app.navigateTo('mesh')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L2 12h3v8h14v-8h3L12 3zm0 13c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+                <span>3D Mesh</span>
+            </button>
+            <button class="nav-btn" data-screen="history" onclick="app.navigateTo('history')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+                <span>Progress</span>
+            </button>
+            <button class="nav-btn" data-screen="settings" onclick="app.navigateTo('settings')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+                <span>Settings</span>
+            </button>
+
+            <!-- User Authentication Profile Badge -->
+            <div id="user-nav-container"></div>
+        </div>
+    </nav>
+
+    <!-- App Content Layout -->
+    <main class="app-container">
+
+        <!-- SCREEN 0: INITIAL LOGIN / REGISTER LANDING SCREEN -->
+        <section id="screen-auth" class="screen-view active">
+            <div style="max-width: 440px; margin: 3rem auto 0; text-align: center;">
+                <div style="display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple)); border-radius: 16px; margin-bottom: 1rem; box-shadow: 0 0 25px rgba(0, 212, 255, 0.4);">
+                    <svg viewBox="0 0 24 24" width="32" height="32" fill="#fff"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+                </div>
+                <h1 style="font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem;">FaceSym AI</h1>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">Sign in to your account or create a new account to unlock real-time facial asymmetry analytics.</p>
+
+                <div class="glass-card" style="text-align: left; padding: 2rem;">
+                    <!-- Auth Tabs -->
+                    <div class="auth-tabs">
+                        <button id="tab-login" class="auth-tab-btn active" onclick="app.switchAuthTab('login')">Sign In</button>
+                        <button id="tab-register" class="auth-tab-btn" onclick="app.switchAuthTab('register')">Create Account</button>
+                    </div>
+
+                    <div id="auth-error-msg" style="display: none; padding: 0.6rem 1rem; background: rgba(255, 23, 68, 0.15); border: 1px solid rgba(255, 23, 68, 0.4); border-radius: 8px; color: #ff1744; font-size: 0.85rem; margin-bottom: 1rem;"></div>
+
+                    <!-- LOGIN FORM -->
+                    <form id="form-login" onsubmit="app.handleLogin(event)">
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" id="login-email" class="form-input" placeholder="name@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="login-password" class="form-input" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="neon-btn" style="width: 100%; margin-top: 0.75rem;">Sign In</button>
+                    </form>
+
+                    <!-- REGISTER FORM -->
+                    <form id="form-register" style="display: none;" onsubmit="app.handleRegister(event)">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="reg-name" class="form-input" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" id="reg-email" class="form-input" placeholder="name@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="reg-password" class="form-input" placeholder="Create a secure password" required>
+                        </div>
+                        <button type="submit" class="neon-btn" style="width: 100%; margin-top: 0.75rem;">Create Account</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 1: HOME DASHBOARD -->
+        <section id="screen-dashboard" class="screen-view">
+            <div class="hero-banner glass-card">
+                <div>
+                    <h1 class="hero-title">Real-Time <span>Facial Asymmetry</span> AI Analysis</h1>
+                    <p class="hero-subtitle">Advanced MediaPipe 468-point mesh detection combined with geometric AI algorithms for instant, on-device facial balance analytics.</p>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="neon-btn" onclick="app.navigateTo('scanner')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm9-8h-3.17L16 5H8L6.17 7H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-9 12c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+                            Launch AI Scanner
+                        </button>
+                        <button class="neon-btn-secondary" onclick="app.triggerFileUpload()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+                            Upload Photo
+                        </button>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <div class="score-ring-container">
+                        <svg class="score-ring-svg" viewBox="0 0 160 160">
+                            <circle class="score-ring-bg" cx="80" cy="80" r="70"></circle>
+                            <circle id="dash-score-ring" class="score-ring-fill" stroke="var(--neon-blue)" cx="80" cy="80" r="70"></circle>
+                        </svg>
+                        <div class="score-center-text">
+                            <div id="dash-score-num" class="score-number">--</div>
+                            <div class="score-label">Symmetry Score</div>
+                        </div>
+                    </div>
+                    <div id="dash-severity-badge" class="severity-badge severity-low">Ready for Scan</div>
+                </div>
+            </div>
+
+            <!-- Quick Stats Grid -->
+            <div class="quick-stats-grid">
+                <div class="glass-card stat-card">
+                    <div class="stat-icon">👁️</div>
+                    <div>
+                        <div id="dash-eye-val" class="stat-value">0.0°</div>
+                        <div class="stat-label">Eye Alignment Diff</div>
+                    </div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-icon">👃</div>
+                    <div>
+                        <div id="dash-nose-val" class="stat-value">0.0°</div>
+                        <div class="stat-label">Nose Midline Dev</div>
+                    </div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-icon">👄</div>
+                    <div>
+                        <div id="dash-lip-val" class="stat-value">0.0%</div>
+                        <div class="stat-label">Lip Height Asymmetry</div>
+                    </div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-icon">🦷</div>
+                    <div>
+                        <div id="dash-jaw-val" class="stat-value">0.0°</div>
+                        <div class="stat-label">Jawline Tilt Angle</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Scan Activity -->
+            <div class="glass-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="font-family: 'Space Grotesk', sans-serif;">Recent Analysis History</h3>
+                    <button class="neon-btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="app.navigateTo('history')">View All</button>
+                </div>
+                <div id="dash-history-list" class="history-list"></div>
+            </div>
+        </section>
+
+        <!-- SCREEN 2: LIVE CAMERA & PHOTO SCANNER -->
+        <section id="screen-scanner" class="screen-view">
+            <div class="scanner-grid">
+                <!-- Camera / Image Viewport -->
+                <div class="glass-card" style="padding: 1rem;">
+                    <div class="camera-container">
+                        <video id="webcam-video" class="camera-video" autoplay playsinline muted></video>
+                        <canvas id="camera-canvas" class="camera-canvas"></canvas>
+                        <div class="face-guide-overlay"></div>
+                        <div id="scan-laser" class="scan-laser-line"></div>
+                        <div class="hud-status">
+                            <span id="hud-mesh-status">🔍 MediaPipe Ready</span>
+                            <span id="hud-face-align" style="color: var(--neon-cyan);">Position Face in Frame</span>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 1.25rem; justify-content: center;">
+                        <button id="btn-start-cam" class="neon-btn" onclick="cameraManager.startWebcam()">Start Camera</button>
+                        <button id="btn-capture" class="neon-btn" style="display: none;" onclick="cameraManager.captureAndAnalyze()">Analyze Live Frame</button>
+                        <button class="neon-btn-secondary" onclick="app.triggerFileUpload()">Upload Photo</button>
+                        <input type="file" id="file-input" accept="image/*" style="display: none;" onchange="cameraManager.handleFileUpload(event)">
+                    </div>
+                </div>
+
+                <!-- Live Results Panel -->
+                <div class="glass-card">
+                    <h3 style="font-family: 'Space Grotesk', sans-serif; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">Live AI Diagnostic</h3>
+                    
+                    <div style="text-align: center; margin: 1rem 0;">
+                        <div class="score-ring-container" style="width: 140px; height: 140px;">
+                            <svg class="score-ring-svg" viewBox="0 0 160 160">
+                                <circle class="score-ring-bg" cx="80" cy="80" r="70"></circle>
+                                <circle id="live-score-ring" class="score-ring-fill" stroke="var(--neon-cyan)" cx="80" cy="80" r="70"></circle>
+                            </svg>
+                            <div class="score-center-text">
+                                <div id="live-score-num" class="score-number" style="font-size: 2rem;">--</div>
+                                <div class="score-label">Asymmetry</div>
+                            </div>
+                        </div>
+                        <div id="live-severity-badge" class="severity-badge severity-low">Awaiting Face</div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <h4 style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Detected Metrics</h4>
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                                <span>Eye Angle Diff:</span>
+                                <strong id="live-eye-val" style="color: var(--neon-blue);">0.0°</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                                <span>Nose Midline Dev:</span>
+                                <strong id="live-nose-val" style="color: var(--neon-purple);">0.0°</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                                <span>Lip Asymmetry:</span>
+                                <strong id="live-lip-val" style="color: var(--neon-cyan);">0.0%</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                                <span>Jaw Tilt Angle:</span>
+                                <strong id="live-jaw-val" style="color: var(--neon-pink);">0.0°</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <button id="btn-save-results" class="neon-btn" style="width: 100%;" disabled onclick="app.saveCurrentScan()">Save Scan Result</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 3: ANALYSIS RESULT VIEW -->
+        <section id="screen-result" class="screen-view">
+            <div class="glass-card" style="margin-bottom: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem;">Detailed Asymmetry Report</h2>
+                        <p style="color: var(--text-secondary);" id="res-timestamp">Analyzed on July 24, 2026</p>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem;">
+                        <button class="neon-btn" onclick="pdfManager.downloadPDF()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                            Export PDF Report
+                        </button>
+                        <button class="neon-btn-secondary" onclick="app.navigateTo('heatmap')">View Heatmap</button>
+                        <button class="neon-btn-secondary" onclick="app.navigateTo('mesh')">View 3D Mesh</button>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 200px 1fr; gap: 2rem; align-items: center;">
+                    <div style="text-align: center;">
+                        <div class="score-ring-container">
+                            <svg class="score-ring-svg" viewBox="0 0 160 160">
+                                <circle class="score-ring-bg" cx="80" cy="80" r="70"></circle>
+                                <circle id="res-score-ring" class="score-ring-fill" stroke="var(--neon-blue)" cx="80" cy="80" r="70"></circle>
+                            </svg>
+                            <div class="score-center-text">
+                                <div id="res-score-num" class="score-number">0.0%</div>
+                                <div class="score-label">Score</div>
+                            </div>
+                        </div>
+                        <div id="res-severity-badge" class="severity-badge severity-low">Low</div>
+                    </div>
+
+                    <div>
+                        <h3 style="font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.75rem;">AI Executive Findings</h3>
+                        <ul id="res-insights-list" style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem;"></ul>
+                    </div>
+                </div>
+
+                <!-- Region Breakdown Grid -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-title">👁️ Eyes Alignment</div>
+                            <span id="res-eye-val" style="font-weight: 700; color: var(--neon-blue);">0°</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div id="res-eye-bar" class="progress-bar-fill"></div>
+                        </div>
+                        <div id="res-eye-desc" style="font-size: 0.82rem; color: var(--text-secondary);">Minimal eye axis shift</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-title">👃 Nose Midline</div>
+                            <span id="res-nose-val" style="font-weight: 700; color: var(--neon-purple);">0°</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div id="res-nose-bar" class="progress-bar-fill"></div>
+                        </div>
+                        <div id="res-nose-desc" style="font-size: 0.82rem; color: var(--text-secondary);">Normal vertical alignment</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-title">👄 Lips Asymmetry</div>
+                            <span id="res-lip-val" style="font-weight: 700; color: var(--neon-cyan);">0%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div id="res-lip-bar" class="progress-bar-fill"></div>
+                        </div>
+                        <div id="res-lip-desc" style="font-size: 0.82rem; color: var(--text-secondary);">Corner height balance</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-title">🦷 Jaw Contour</div>
+                            <span id="res-jaw-val" style="font-weight: 700; color: var(--neon-pink);">0°</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div id="res-jaw-bar" class="progress-bar-fill"></div>
+                        </div>
+                        <div id="res-jaw-desc" style="font-size: 0.82rem; color: var(--text-secondary);">Mandible symmetry line</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 4: HEATMAP VIEW -->
+        <section id="screen-heatmap" class="screen-view">
+            <div class="glass-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <div>
+                        <h2 style="font-family: 'Space Grotesk', sans-serif;">Facial Region Asymmetry Heatmap</h2>
+                        <p style="color: var(--text-secondary);">Color-coded gradient intensity overlay highlighting anatomical deviation zones.</p>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="neon-btn-secondary" onclick="visualizerManager.toggleHeatmapZone('eyes')">Eyes Zone</button>
+                        <button class="neon-btn-secondary" onclick="visualizerManager.toggleHeatmapZone('nose')">Nose Zone</button>
+                        <button class="neon-btn-secondary" onclick="visualizerManager.toggleHeatmapZone('lips')">Lips Zone</button>
+                        <button class="neon-btn-secondary" onclick="visualizerManager.toggleHeatmapZone('jaw')">Jaw Zone</button>
+                    </div>
+                </div>
+
+                <div class="visualizer-container">
+                    <canvas id="heatmap-canvas" class="visualizer-canvas"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 5: 3D FACE MESH VISUALIZATION -->
+        <section id="screen-mesh" class="screen-view">
+            <div class="glass-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <div>
+                        <h2 style="font-family: 'Space Grotesk', sans-serif;">3D Face Mesh Wireframe Viewer</h2>
+                        <p style="color: var(--text-secondary);">Interactive 468-point spatial landmark cloud with drag-to-rotate controls.</p>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="neon-btn-secondary" onclick="visualizerManager.resetMeshRotation()">Reset View</button>
+                        <button class="neon-btn-secondary" onclick="visualizerManager.toggleMeshWireframe()">Toggle Wireframe</button>
+                    </div>
+                </div>
+
+                <div class="visualizer-container">
+                    <canvas id="mesh3d-canvas" class="visualizer-canvas"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 6: PROGRESS & HISTORY DASHBOARD -->
+        <section id="screen-history" class="screen-view">
+            <div class="glass-card" style="margin-bottom: 2rem;">
+                <h2 style="font-family: 'Space Grotesk', sans-serif;">Asymmetry Score Progress Trend</h2>
+                <p style="color: var(--text-secondary);">Track changes in facial symmetry over time.</p>
+                <div class="chart-container">
+                    <canvas id="trend-chart-canvas"></canvas>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="font-family: 'Space Grotesk', sans-serif;">Saved Scan History</h3>
+                    <button class="neon-btn-secondary" style="color: var(--severity-high); border-color: rgba(255,23,68,0.4);" onclick="app.clearHistory()">Clear History</button>
+                </div>
+                <div id="full-history-list" class="history-list"></div>
+            </div>
+        </section>
+
+        <!-- SCREEN 7: SETTINGS & PRIVACY -->
+        <section id="screen-settings" class="screen-view">
+            <div class="glass-card" style="max-width: 750px; margin: 0 auto;">
+                <h2 style="font-family: 'Space Grotesk', sans-serif; margin-bottom: 1.5rem;">Settings & Privacy Controls</h2>
+
+                <div class="setting-row">
+                    <div>
+                        <strong style="display: block; font-size: 1rem;">100% On-Device AI Processing</strong>
+                        <span style="font-size: 0.85rem; color: var(--text-secondary);">Run MediaPipe & geometric model locally inside browser.</span>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked disabled>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <strong style="display: block; font-size: 1rem;">Show Landmark Points Overlay</strong>
+                        <span style="font-size: 0.85rem; color: var(--text-secondary);">Draw live cyan facial mesh vertices on video stream.</span>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="setting-landmarks" checked onchange="app.updateSettings()">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <strong style="display: block; font-size: 1rem;">Save Face Snapshots</strong>
+                        <span style="font-size: 0.85rem; color: var(--text-secondary);">Store local canvas images in history timeline.</span>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="setting-snapshots" checked onchange="app.updateSettings()">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div style="margin-top: 2rem; padding: 1.25rem; background: rgba(255, 23, 68, 0.1); border: 1px solid rgba(255, 23, 68, 0.3); border-radius: 12px;">
+                    <h4 style="color: var(--severity-high); margin-bottom: 0.5rem;">Medical Disclaimer</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">FaceSym AI is not a medical device and does not provide clinical diagnoses. All calculations are for wellness and educational purposes only. Facial asymmetry is a natural human trait.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- App JavaScript Modules -->
+    <script src="js/analyzer.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/visualizer.js"></script>
+    <script src="js/pdf.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

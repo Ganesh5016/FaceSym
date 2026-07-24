@@ -1,0 +1,24 @@
+{
+  "name": "api-load-tests",
+  "version": "1.0.0",
+  "description": "Baseline API Load & Performance Benchmark Suite for FaceSym AI",
+  "main": "baseline-load-test.js",
+  "scripts": {
+    "test": "node baseline-load-test.js",
+    "test:autocannon": "npx autocannon -c 100 -d 60 http://localhost:3000/api/scans",
+    "generate-report": "python generate_load_test_report.py"
+  },
+  "keywords": [
+    "load-testing",
+    "baseline-testing",
+    "autocannon",
+    "performance",
+    "benchmarking",
+    "rps"
+  ],
+  "author": "Performance Engineering Team",
+  "license": "ISC",
+  "dependencies": {
+    "autocannon": "^7.15.0"
+  }
+}

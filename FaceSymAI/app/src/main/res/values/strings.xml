@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FaceSym AI</string>
+    <string name="app_description">Facial Asymmetry Detection System</string>
+    <string name="permission_camera">Camera permission is required for facial analysis.</string>
+    <string name="disclaimer">This app is not a medical diagnostic tool. Consult a healthcare professional for any medical concerns.</string>
+    <string name="scan_complete">Analysis complete!</string>
+    <string name="processing">Processing facial geometry…</string>
+</resources>
