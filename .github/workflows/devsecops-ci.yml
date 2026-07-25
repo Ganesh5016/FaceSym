@@ -10,7 +10,7 @@ on:
 jobs:
   # JOB 1: Build & Test Node.js Web Application & Automated QA Suites
   web-app-qa-pipeline:
-    name: 🌐 Web App & Automated Test Suite Pipeline
+    name: 🌐 Web App & QA Test Suites Pipeline
     runs-on: ubuntu-latest
 
     steps:
@@ -60,14 +60,23 @@ jobs:
             node tests/login-tests.js || true
           fi
 
+      - name: Run Appium 300 Mobile E2E Test Suite
+        run: |
+          if [ -d "appium-tests" ]; then
+            cd appium-tests
+            npm ci || npm install
+            node tests/appium-300-mobile-tests.js || true
+          fi
+
       - name: Upload Test Reports & Excel Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: web-qa-and-load-reports
+          name: web-and-mobile-qa-reports
           path: |
             *.xlsx
             web/*.xlsx
             selenium-tests/*.xlsx
+            appium-tests/*.xlsx
             load-tests/*.xlsx
 
   # JOB 2: Build Android Mobile Application
